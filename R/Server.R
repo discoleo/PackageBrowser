@@ -361,15 +361,8 @@ server.app = function(input, output, session) {
 		pkgs = values$pkgsInstalledCmp;
 		if(is.null(pkgs) || nrow(pkgs) == 0) return();
 		id = input$tblPkgsInstalled_rows_all;
-		x = pkgs$Package[id];
-		x = paste("\"", x, "\"", sep = "");
-		len = (length(x) %/% 10) + 1;
-		idS = seq(0, len - 1);
-		idS = idS*10 + 1;
-		idE = idS + 9; idE[len] = length(x);
-		txt = sapply(seq_along(idS), \(id){
-			paste(x[seq(idS[id], idE[id])], collapse = ", ");
-		});
+		x  = pkgs$Package[id];
+		txt = cut.text(x, len.out = 10);
 		cat(txt, sep = "\n");
 	})
 	# Filter: Only Newer Packages

@@ -17,6 +17,21 @@ stripQuotes = function(x) {
 	return(x);
 }
 
+### Split text-vector into parts;
+cut.text = function(x, len.out = 10, add.quotes = TRUE) {
+	if(add.quotes) {
+		x = paste("\"", x, "\"", sep = "");
+	}
+	len = (length(x) %/% len.out) + 1;
+	idS = seq(0, len - 1);
+	idS = idS * 10 + 1;
+	idE = idS + (len.out - 1); idE[len] = length(x);
+	txt = sapply(seq_along(idS), \(id){
+		paste(x[seq(idS[id], idE[id])], collapse = ", ");
+	});
+	return(txt);
+}
+
 as.words = function(x) {
 	# TODO: doi;
 	# Web Links:
