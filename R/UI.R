@@ -72,13 +72,15 @@ getUI = function() {
 			),
 			fluidRow(fileInput.data("loadCSV", "Load")),
 			fluidRow(fluidRow(DT::DTOutput("tblReverse"))),
-		),	
+		),
+		### Installed Packages
 		tabPanel("Installed", # icon = icon("Installed"),
 			fluidRow(style = "padding-bottom:14px; padding-left:20px;",
-			column(2,
-			actionButton("btnUpdatePkgs", "Update"),    # Update Installed Packages
-			actionButton("btnOpenInstalledPkg", "Open"), # Open Installed Package
-			), column(10,
+			column(3,
+			actionButton("btnUpdatePkgs", "Update"),       # Update Installed Packages
+			actionButton("btnOpenInstalledPkg", "Open"),   # Open Installed Package
+			actionButton("btnPrintInstalledPkg", "Print"), # Print Installed Package
+			), column(9,
 			checkboxInput("chkFltNewer", "Newer", value = TRUE), # Newer
 			),
 			fluidRow(DT::DTOutput("tblPkgsInstalled")),

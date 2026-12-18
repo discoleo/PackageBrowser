@@ -27,6 +27,7 @@ server.app = function(input, output, session) {
 		fullData   = NULL,  # Initial Data
 		dfFltData  = NULL,  # Filtered Data
 		dfSearch   = NULL,  # Data filtered by Advanced Search
+		dfSearchSelected = NULL, # Packages selected in Search-table;
 		dfWords    = NULL,  # Words in Titles
 		dfPkgWords = NULL,  # Packages containing specific Word;
 		dfReverse  = NULL,  # Reverse Dependencies
@@ -319,6 +320,10 @@ server.app = function(input, output, session) {
 	
 	### Installed Packages
 	output$tblPkgsInstalled = DT::renderDT({
+		tblPkgs = values$fullData;
+		if(is.null(tblPkgs)) {
+			return();
+		}
 		pkgs = values$pkgsInstalled;
 		if(is.null(pkgs)) {
 			pkgs = ls.pkg();
@@ -351,6 +356,21 @@ server.app = function(input, output, session) {
 	observeEvent(input$btnUpdatePkgs, {
 		values$pkgsInstalled = ls.pkg();
 		cat("Finished reading Installed packages.\n");
+	})
+	observeEvent(input$btnPrintInstalledPkg, {
+		pkgs = values$pkgsInstalledCmp;
+		if(is.null(pkgs) || nrow(pkgs) == 0) return();
+		id = input$tblPkgsInstalled_rows_all;
+		x = pkgs$Package[id];
+		x = paste("\"", x, "\"", sep = "");
+		len = (length(x) %/% 10) + 1;
+		idS = seq(0, len - 1);
+		idS = idS*10 + 1;
+		idE = idS + 9; idE[len] = length(x);
+		txt = sapply(seq_along(idS), \(id){
+			paste(x[seq(idS[id], idE[id])], collapse = ", ");
+		});
+		cat(txt, sep = "\n");
 	})
 	# Filter: Only Newer Packages
 	observeEvent(input$chkFltNewer, {
